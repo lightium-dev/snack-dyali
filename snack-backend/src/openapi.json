@@ -1,0 +1,77 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Hamid Snack API",
+    "version": "1.0.0",
+    "description": "API pour gérer le menu du snack de Hamid"
+  },
+  "servers": [
+    { "url": "http://localhost:3000" }
+  ],
+  "paths": {
+    "/api/plats": {
+      "get": {
+        "summary": "Liste tous les plats",
+        "responses": {
+          "200": { "description": "Liste des plats renvoyée avec succès" }
+        }
+      },
+      "post": {
+        "summary": "Créer un nouveau plat",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": { "nom": "Tagine de Poulet", "prix": 45.00, "categorie": "Plats", "disponible": true }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Plat créé avec succès" },
+          "400": { "description": "Données invalides" }
+        }
+      }
+    },
+    "/api/plats/{id}": {
+      "get": {
+        "summary": "Récupérer un plat par id",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Plat trouvé" },
+          "404": { "description": "Plat introuvable" }
+        }
+      },
+      "put": {
+        "summary": "Modifier un plat",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": { "nom": "Tagine de Poulet Special", "prix": 50.00, "categorie": "Plats", "disponible": false }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Plat mis à jour" },
+          "404": { "description": "Plat introuvable" },
+          "400": { "description": "Données invalides" }
+        }
+      },
+      "delete": {
+        "summary": "Supprimer un plat",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Plat supprimé" },
+          "404": { "description": "Plat introuvable" }
+        }
+      }
+    }
+  }
+}
